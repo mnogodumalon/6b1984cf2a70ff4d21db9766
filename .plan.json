@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Gastgeber (Familien, Vereine, Geschäfte) tragen sich online für einen Tag vom 1. bis 23. Dezember ein, mit Name, Adresse, Telefon, E-Mail, Punsch, Barrierefreiheit und einem Satz, was die Besucher erwartet. Jeder Tag wird nur einmal vergeben, belegte Tage sind nicht mehr wählbar. Das Pfarrbüro prüft jede Anmeldung und gibt sie frei oder lehnt sie ab. Besucher sehen auf einer öffentlichen Seite nur freigegebene Fenster als Kalender und auf einer Karte, mit Adresse, Uhrzeit 18 Uhr, Punsch und barrierefrei, ohne Telefon und E-Mail. Nach Weihnachten stimmen Besucher einmal für das schönste Fenster ab.",
+    "outside_users": [
+      {
+        "who": "Gastgeber",
+        "does": "tragen sich online für einen freien Tag im Dezember ein"
+      },
+      {
+        "who": "Besucher",
+        "does": "sehen freigegebene Fenster als Kalender und Karte und stimmen nach Weihnachten einmal für das schönste Fenster ab"
+      }
+    ],
+    "roles": [
+      "Pfarrbüro",
+      "Gastgeber",
+      "Besucher"
+    ],
+    "main_tasks": [
+      "Anmeldungen prüfen und freigeben oder ablehnen",
+      "Tage übersichtlich belegen und Sonntage sperren",
+      "Abstimmung über das schönste Fenster auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Pfarrbüro",
+        "role": "datenverarbeitung",
+        "apps": [
+          "fensteranmeldung",
+          "abstimmung_schoenstes_fenster"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "anmeldung-pruefen",
+      "label": {
+        "de": "Anmeldung prüfen und freigeben",
+        "en": "Review and approve registration"
+      },
+      "description": "Das Pfarrbüro wählt eine offene Fensteranmeldung, sieht alle Angaben und gibt sie frei oder lehnt sie ab. Nur freigegebene Fenster erscheinen auf der öffentlichen Seite.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "fensteranmeldung",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:freigegeben"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `anmeldung-pruefen` — Anmeldung prüfen und freigeben\nDas Pfarrbüro wählt eine offene Fensteranmeldung, sieht alle Angaben und gibt sie frei oder lehnt sie ab. Nur freigegebene Fenster erscheinen auf der öffentlichen Seite.\n\n## Your hook — import it, never rebuild what it owns\n`import { useAnmeldungPruefenFlow } from '@/lib/journey/flows/AnmeldungPruefen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `fensteranmeldung`: `{...flow.picks.fensteranmeldung.select} {...flow.pick('fensteranmeldung')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Anmeldung aus der Liste wählen\n2. Tag, Adresse, Kontaktdaten, Punsch, Barrierefreiheit und Erwartung ansehen\n3. Anmeldung freigeben oder ablehnen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `fensteranmeldung`:\n    - `status`: fixed value `freigegeben` — set it in the plan step's values, never ask\n\n## Reads\n- `fensteranmeldung` columns tag, vorname, nachname, telefon, email, strasse, hausnummer, plz, ort, punsch, barrierefrei, erwartung, status\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Freigeben“ sets status=freigegeben; „Ablehnen“ sets status=abgelehnt\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Entscheidung zurücknehmen“ sets status=offen\n- shows: `fensteranmeldung.tag`, `fensteranmeldung.status`\n- next flows to offer: `anmeldung-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `fensteranmeldung.tag` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.vorname` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.nachname` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.telefon` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.email` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.strasse` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.hausnummer` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.plz` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.ort` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.standort` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.punsch` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.barrierefrei` (owner: intent `anmeldung-erfassen`)\n- `fensteranmeldung.erwartung` (owner: intent `anmeldung-erfassen`)\n"
+    },
+    {
+      "slug": "anmeldung-erfassen",
+      "label": {
+        "de": "Anmeldung telefonisch erfassen",
+        "en": "Enter registration by phone"
+      },
+      "description": "Das Pfarrbüro trägt für einen Gastgeber, der nicht online anmeldet, einen freien Tag ein. Jeder Tag wird nur einmal vergeben, Sonntage sind gesperrt.",
+      "priority": "nice",
+      "writes": [
+        {
+          "entity": "fensteranmeldung",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "tag": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "telefon": "user",
+            "email": "user",
+            "strasse": "user",
+            "hausnummer": "user",
+            "plz": "user",
+            "ort": "user",
+            "standort": "user",
+            "punsch": "user",
+            "barrierefrei": "user",
+            "erwartung": "user",
+            "status": "fixed:offen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `anmeldung-erfassen` — Anmeldung telefonisch erfassen\nDas Pfarrbüro trägt für einen Gastgeber, der nicht online anmeldet, einen freien Tag ein. Jeder Tag wird nur einmal vergeben, Sonntage sind gesperrt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useAnmeldungErfassenFlow } from '@/lib/journey/flows/AnmeldungErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Freien Tag im Dezember wählen\n2. Name, Adresse, Telefon und E-Mail des Gastgebers eintragen\n3. Punsch, Barrierefreiheit und einen Satz zur Erwartung angeben\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `fensteranmeldung`:\n    - `tag`: the user enters it (bind it through the layer: form.field/…)\n    - `vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `telefon`: the user enters it (bind it through the layer: form.field/…)\n    - `email`: the user enters it (bind it through the layer: form.field/…)\n    - `strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `plz`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `standort`: the user enters it (bind it through the layer: form.field/…)\n    - `punsch`: the user enters it (bind it through the layer: form.field/…)\n    - `barrierefrei`: the user enters it (bind it through the layer: form.field/…)\n    - `erwartung`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- unique (field=`fensteranmeldung.tag`) — message: „Dieser Tag ist schon vergeben.“\n- custom (field=`fensteranmeldung.tag`, rule=`Der gewählte Tag darf kein Sonntag sein (Gottesdienst)`) — message: „Sonntage sind gesperrt, da ist der Gottesdienst.“\n\n## Success page\n- shows: `fensteranmeldung.tag`, `fensteranmeldung.status`\n- next flows to offer: `anmeldung-pruefen`\n\n## Never write these — another flow or a tool owns them\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "fenster-anmelden",
+      "purpose": "Gastgeber tragen sich für einen Tag im Dezember ein. Die Seite zeigt, welche Tage schon vergeben sind (ohne Angaben zu Personen), und belegte Tage sind nicht mehr wählbar. Sonntage sind gesperrt. Jede Anmeldung bleibt bis zur Prüfung im Pfarrbüro offen.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "fensteranmeldung",
+          "columns": [
+            "tag"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "status",
+                "op": "ne",
+                "value": "abgelehnt"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "fensteranmeldung",
+          "fields": {
+            "tag": "user",
+            "vorname": "user",
+            "nachname": "user",
+            "telefon": "user",
+            "email": "user",
+            "strasse": "user",
+            "hausnummer": "user",
+            "plz": "user",
+            "ort": "user",
+            "standort": "user",
+            "punsch": "user",
+            "barrierefrei": "user",
+            "erwartung": "user"
+          },
+          "fixed": {
+            "status": "offen"
+          },
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "fensteranmeldung",
+        "fields": [
+          {
+            "key": "tag",
+            "required": true,
+            "taken": {
+              "with": [],
+              "statusField": "status",
+              "free": [
+                "abgelehnt"
+              ]
+            }
+          },
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "strasse",
+            "required": true
+          },
+          {
+            "key": "hausnummer",
+            "required": true
+          },
+          {
+            "key": "plz",
+            "required": true
+          },
+          {
+            "key": "ort",
+            "required": true
+          },
+          {
+            "key": "standort",
+            "required": false
+          },
+          {
+            "key": "punsch",
+            "required": false
+          },
+          {
+            "key": "barrierefrei",
+            "required": false
+          },
+          {
+            "key": "erwartung",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": {
+          "columns": [
+            "tag"
+          ],
+          "by": "none",
+          "ref": null
+        },
+        "reads": {
+          "fensteranmeldung": [
+            "tag",
+            "status"
+          ]
+        },
+        "unheld": [
+          {
+            "id": "kein-sonntag-seite",
+            "kind": "custom",
+            "why": "the page does not check this rule before sending"
+          }
+        ],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "customBlocks": [
+          {
+            "id": "tageskalender",
+            "kind": "input",
+            "binds": "fensteranmeldung.tag",
+            "fields": [],
+            "uses": [
+              "fensteranmeldung"
+            ],
+            "place": "before"
+          }
+        ],
+        "choices": []
+      },
+      "brief": "# Public page `fenster-anmelden` — you draw its view\nGastgeber tragen sich für einen Tag im Dezember ein. Die Seite zeigt, welche Tage schon vergeben sind (ohne Angaben zu Personen), und belegte Tage sind nicht mehr wählbar. Sonntage sind gesperrt. Jede Anmeldung bleibt bis zur Prüfung im Pfarrbüro offen.\n\n## Your hook — everything the page DOES is in it\n`import { useFensterAnmeldenPage } from '@/lib/journey/pages/FensterAnmelden';` then `const page = useFensterAnmeldenPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/FensterAnmeldenView.tsx` with `export default function FensterAnmeldenView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`FensterAnmeldenPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `fensteranmeldung`, through `page.entry`\n- `tag` „Gewünschter Tag im Dezember“ (required): `<Bound form={page.entry.form} name=… />`\n- `vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `telefon` „Telefon“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- `strasse` „Straße“ (required): `<Bound form={page.entry.form} name=… />`\n- `hausnummer` „Hausnummer“ (required): `<Bound form={page.entry.form} name=… />`\n- `plz` „Postleitzahl“ (required): `<Bound form={page.entry.form} name=… />`\n- `ort` „Ort“ (required): `<Bound form={page.entry.form} name=… />`\n- `standort` „Standort auf der Karte“: `<Bound form={page.entry.form} name=… />`\n- `punsch` „Es gibt Punsch“: `<Bound form={page.entry.form} name=… />`\n- `barrierefrei` „Der Ort ist barrierefrei“: `<Bound form={page.entry.form} name=… />`\n- `erwartung` „Was erwartet die Besucher?“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is ALWAYS set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it exactly like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/FensterAnmeldenView.tsx` must print `check-staging: OK`.\n"
+    },
+    {
+      "slug": "adventskalender",
+      "purpose": "Besucher sehen alle freigegebenen Fenster als Kalender und auf einer Karte, mit Tag, Adresse, Uhrzeit 18 Uhr, Punsch und Barrierefreiheit. Telefon und E-Mail erscheinen nie, nicht freigegebene Fenster ebenfalls nicht. Nach Weihnachten wählen Besucher hier das schönste Fenster und geben Namen und E-Mail an, jeder darf einmal abstimmen.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "fensteranmeldung",
+          "columns": [
+            "tag",
+            "strasse",
+            "hausnummer",
+            "plz",
+            "ort",
+            "standort",
+            "punsch",
+            "barrierefrei",
+            "erwartung"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "freigegeben"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "abstimmung_schoenstes_fenster",
+          "fields": {
+            "fenster": "picked",
+            "abstimmer_vorname": "user",
+            "abstimmer_nachname": "user",
+            "abstimmer_email": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "abstimmung_schoenstes_fenster",
+        "fields": [
+          {
+            "key": "abstimmer_vorname",
+            "required": true
+          },
+          {
+            "key": "abstimmer_nachname",
+            "required": true
+          },
+          {
+            "key": "abstimmer_email",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "fenster",
+        "subject": {
+          "entity": "fensteranmeldung",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [
+            {
+              "field": "status",
+              "value": "freigegeben"
+            }
+          ],
+          "maxRecords": null,
+          "title": "strasse",
+          "body": [
+            "tag",
+            "hausnummer",
+            "plz",
+            "ort",
+            "erwartung"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "fensteranmeldung": [
+            "status"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "customBlocks": [
+          {
+            "id": "kalender_und_karte",
+            "kind": "display",
+            "binds": "",
+            "fields": [],
+            "uses": [
+              "fensteranmeldung"
+            ],
+            "place": "before"
+          }
+        ],
+        "choices": []
+      },
+      "brief": "# Public page `adventskalender` — you draw its view\nBesucher sehen alle freigegebenen Fenster als Kalender und auf einer Karte, mit Tag, Adresse, Uhrzeit 18 Uhr, Punsch und Barrierefreiheit. Telefon und E-Mail erscheinen nie, nicht freigegebene Fenster ebenfalls nicht. Nach Weihnachten wählen Besucher hier das schönste Fenster und geben Namen und E-Mail an, jeder darf einmal abstimmen.\n\n## Your hook — everything the page DOES is in it\n`import { useAdventskalenderPage } from '@/lib/journey/pages/Adventskalender';` then `const page = useAdventskalenderPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/AdventskalenderView.tsx` with `export default function AdventskalenderView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`AdventskalenderPage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `abstimmung_schoenstes_fenster`, through `page.entry`\n- `abstimmer_vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `abstimmer_nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `abstimmer_email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## The `fensteranmeldung` record the entry is about\n- When `page.entry.needsPick`, the visitor picks one of `page.entry.subjects` FIRST — draw them as the reference's subject choice does (`role=\"radio\"` buttons, `aria-checked={page.entry.picked === r.id}`, `onClick={() => page.entry.pick(r.id)}`) and mark it when `page.entry.tried && !page.entry.subject`. Without the pick the send refuses — a page that does not draw it can never be sent.\n- `page.entry.subject` is the picked or shown record — show its name where the entry speaks of it.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is ALWAYS set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it exactly like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/AdventskalenderView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "doppelte-stimme-entfernen",
+      "purpose": "Läuft beim Anlegen einer Stimme. Gibt es schon eine frühere Stimme mit derselben E-Mail-Adresse (Groß- und Kleinschreibung egal), wird die spätere gelöscht. Die frühere bleibt unverändert, so zählt jeder nur einmal."
+    },
+    {
+      "id": "offene-anmeldungen-melden",
+      "purpose": "Schickt dem Pfarrbüro (dem Inhaber des API-Schlüssels) einmal täglich eine Sammelmail mit den noch offenen Fensteranmeldungen: Tag, Name und Ort. Gibt es keine offenen, wird keine Mail verschickt. Es wird nichts geschrieben."
+    },
+    {
+      "id": "fensteranmeldung-doppelt-verhindern",
+      "purpose": "Führt in fensteranmeldung einen später angelegten Datensatz mit derselben „Gewünschter Tag im Dezember“ in den früheren zusammen (fehlende Werte übernehmen) und löscht dann den späteren — der frühere gilt"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Anmeldungen im Pfarrbüro prüfen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Ergebnis der Abstimmung ansehen (Stimmen je Fenster)",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "fensteranmeldung": {
+      "status": "intent:anmeldung-erfassen",
+      "tag": "intent:anmeldung-erfassen",
+      "vorname": "intent:anmeldung-erfassen",
+      "nachname": "intent:anmeldung-erfassen",
+      "telefon": "intent:anmeldung-erfassen",
+      "email": "intent:anmeldung-erfassen",
+      "strasse": "intent:anmeldung-erfassen",
+      "hausnummer": "intent:anmeldung-erfassen",
+      "plz": "intent:anmeldung-erfassen",
+      "ort": "intent:anmeldung-erfassen",
+      "standort": "intent:anmeldung-erfassen",
+      "punsch": "intent:anmeldung-erfassen",
+      "barrierefrei": "intent:anmeldung-erfassen",
+      "erwartung": "intent:anmeldung-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Offene Anmeldungen zur Prüfung und Freigabe",
+      "Belegte und freie Tage vom 1. bis 23. Dezember",
+      "Stimmen je Fenster nach Weihnachten"
+    ],
+    "hints": [
+      "Sonntage sind gesperrt",
+      "Jeder Tag darf nur einmal vergeben werden",
+      "Telefon und E-Mail nie öffentlich zeigen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

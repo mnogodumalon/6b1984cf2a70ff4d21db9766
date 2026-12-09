@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "en": {
+      "Ablehnen": "Reject",
+      "Alles geprüft — alle Tage sind vergeben.": "All reviewed — all days are taken.",
+      "Alles geprüft — nächster freier Tag: {0}": "All reviewed — next free day: {0}",
+      "Anmeldung erfassen": "Add registration",
+      "Anmeldungen prüfen": "Review registrations",
+      "Ansehen": "View",
+      "Dazu {0} weitere Konflikte.": "Plus {0} more conflicts.",
+      "Der Adventskalender ist noch leer — trage das erste Fenster ein.": "The Advent calendar is still empty — add the first window.",
+      "Die Abstimmung startet nach Weihnachten — bisher gibt es noch keine Stimmen.": "Voting starts after Christmas — there are no votes yet.",
+      "Erste Anmeldung erfassen": "Add first registration",
+      "Fenster": "Window",
+      "Freigeben": "Approve",
+      "Freigegeben": "Approved",
+      "Gesperrt": "Blocked",
+      "Lebendiger Adventskalender": "Living Advent Calendar",
+      "Noch frei": "Still free",
+      "Offen": "Pending",
+      "Stimmen je Fenster": "Votes per window",
+      "Zur Prüfung": "For review",
+      "frei": "free",
+      "hat den {0} gewählt — Sonntage sind gesperrt.": "chose {0} — Sundays are blocked.",
+      "hat den {0} gewählt, der schon vergeben ist.": "chose {0}, which is already taken.",
+      "stehen zur Wahl.": "are up for vote.",
+      "{0} Alle Anmeldungen sind geprüft — frei sind noch der {1} Dezember.": "{0} All registrations are reviewed — still free: December {1}.",
+      "{0} Alle Tage bis zum 23. Dezember sind vergeben.": "{0} All days up to December 23 are taken.",
+      "{0} Noch hat sich niemand eingetragen — erfasse die erste Anmeldung oder teile den Anmelde-Link.": "{0} No one has signed up yet — add the first registration or share the sign-up link.",
+      "{0} {1} warten auf deine Freigabe — frei sind noch der {2} Dezember.": "{0} {1} awaiting your approval — still free: December {2}.",
+      "{0} {1} warten auf deine Freigabe.": "{0} {1} awaiting your approval.",
+      "✓ Freigeben": "✓ Approve"
+    }
+  },
+  "v": 1
+}

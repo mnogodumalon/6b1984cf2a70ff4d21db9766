@@ -1,0 +1,542 @@
+{
+  "appgroup_id": "6b1984cf2a70ff4d21db9766",
+  "appgroup_name": "Lebendiger Adventskalender",
+  "apps": {
+    "fensteranmeldung": {
+      "app_id": "6b1984b97edc9ddc417ea234",
+      "name": "Fensteranmeldung",
+      "main": false,
+      "controls": {
+        "tag": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/tag",
+          "identifier": "tag",
+          "label": "Gewünschter Tag im Dezember",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "tag_01": "1. Dezember",
+            "tag_02": "2. Dezember",
+            "tag_03": "3. Dezember",
+            "tag_04": "4. Dezember",
+            "tag_05": "5. Dezember",
+            "tag_06": "6. Dezember",
+            "tag_07": "7. Dezember",
+            "tag_08": "8. Dezember",
+            "tag_09": "9. Dezember",
+            "tag_10": "10. Dezember",
+            "tag_11": "11. Dezember",
+            "tag_12": "12. Dezember",
+            "tag_13": "13. Dezember",
+            "tag_14": "14. Dezember",
+            "tag_15": "15. Dezember",
+            "tag_16": "16. Dezember",
+            "tag_17": "17. Dezember",
+            "tag_18": "18. Dezember",
+            "tag_19": "19. Dezember",
+            "tag_20": "20. Dezember",
+            "tag_21": "21. Dezember",
+            "tag_22": "22. Dezember",
+            "tag_23": "23. Dezember"
+          },
+          "lookup_items": {
+            "tag_01": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "1. Dezember",
+              "translations": null
+            },
+            "tag_02": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "2. Dezember",
+              "translations": null
+            },
+            "tag_03": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "3. Dezember",
+              "translations": null
+            },
+            "tag_04": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "4. Dezember",
+              "translations": null
+            },
+            "tag_05": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "5. Dezember",
+              "translations": null
+            },
+            "tag_06": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "6. Dezember",
+              "translations": null
+            },
+            "tag_07": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "7. Dezember",
+              "translations": null
+            },
+            "tag_08": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "8. Dezember",
+              "translations": null
+            },
+            "tag_09": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "9. Dezember",
+              "translations": null
+            },
+            "tag_10": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "10. Dezember",
+              "translations": null
+            },
+            "tag_11": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "11. Dezember",
+              "translations": null
+            },
+            "tag_12": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "12. Dezember",
+              "translations": null
+            },
+            "tag_13": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "13. Dezember",
+              "translations": null
+            },
+            "tag_14": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "14. Dezember",
+              "translations": null
+            },
+            "tag_15": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "15. Dezember",
+              "translations": null
+            },
+            "tag_16": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "16. Dezember",
+              "translations": null
+            },
+            "tag_17": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "17. Dezember",
+              "translations": null
+            },
+            "tag_18": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "18. Dezember",
+              "translations": null
+            },
+            "tag_19": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "19. Dezember",
+              "translations": null
+            },
+            "tag_20": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "20. Dezember",
+              "translations": null
+            },
+            "tag_21": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "21. Dezember",
+              "translations": null
+            },
+            "tag_22": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "22. Dezember",
+              "translations": null
+            },
+            "tag_23": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "23. Dezember",
+              "translations": null
+            }
+          }
+        },
+        "vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/vorname",
+          "identifier": "vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/nachname",
+          "identifier": "nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "telefon": {
+          "kind": "telcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/telefon",
+          "identifier": "telefon",
+          "label": "Telefon",
+          "type": "string",
+          "subtype": "tel",
+          "fulltype": "string/tel",
+          "description": "A valid telephone number (or `null`/`None`). Might include country prefix and should include area code.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "email": {
+          "kind": "emailcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/email",
+          "identifier": "email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "strasse": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/strasse",
+          "identifier": "strasse",
+          "label": "Straße",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "hausnummer": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/hausnummer",
+          "identifier": "hausnummer",
+          "label": "Hausnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "plz": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/plz",
+          "identifier": "plz",
+          "label": "Postleitzahl",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "ort": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/ort",
+          "identifier": "ort",
+          "label": "Ort",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "standort": {
+          "kind": "geocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/standort",
+          "identifier": "standort",
+          "label": "Standort auf der Karte",
+          "type": "geo",
+          "subtype": null,
+          "fulltype": "geo",
+          "description": "A geographical location consisting of latitude, longitude and additional information (or `null`/`None`).\n\nThe field value will be an object with the keys `lat` (latitude as decimal degrees),\n`long` (longitude as decimal degrees) and `info` (additional information as a string).\n\nFor example: `{\"lat\": 51.313056, \"long\": -0.601944, \"info\": \"Woking, Woking Borough, Surrey, England\"}`.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "punsch": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/punsch",
+          "identifier": "punsch",
+          "label": "Es gibt Punsch",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "barrierefrei": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/barrierefrei",
+          "identifier": "barrierefrei",
+          "label": "Der Ort ist barrierefrei",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "erwartung": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/erwartung",
+          "identifier": "erwartung",
+          "label": "Was erwartet die Besucher?",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "status": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/controls/status",
+          "identifier": "status",
+          "label": "Freigabestatus",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "offen": "Offen",
+            "freigegeben": "Freigegeben",
+            "abgelehnt": "Abgelehnt"
+          },
+          "lookup_items": {
+            "offen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Offen",
+              "translations": null
+            },
+            "freigegeben": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Freigegeben",
+              "translations": null
+            },
+            "abgelehnt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgelehnt",
+              "translations": null
+            }
+          }
+        }
+      }
+    },
+    "abstimmung_schoenstes_fenster": {
+      "app_id": "6b1984be494ebe9124b2e8d3",
+      "name": "Abstimmung schönstes Fenster",
+      "main": false,
+      "controls": {
+        "fenster": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984be494ebe9124b2e8d3/controls/fenster",
+          "identifier": "fenster",
+          "label": "Schönstes Fenster",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Fensteranmeldung' with the id `6b1984b97edc9ddc417ea234` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b1984b97edc9ddc417ea234/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b1984b97edc9ddc417ea234",
+          "on_delete": null
+        },
+        "abstimmer_vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984be494ebe9124b2e8d3/controls/abstimmer_vorname",
+          "identifier": "abstimmer_vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "abstimmer_nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984be494ebe9124b2e8d3/controls/abstimmer_nachname",
+          "identifier": "abstimmer_nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "abstimmer_email": {
+          "kind": "emailcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1984be494ebe9124b2e8d3/controls/abstimmer_email",
+          "identifier": "abstimmer_email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Fensteranmeldung",
+      "Abstimmung schönstes Fenster"
+    ]
+  }
+}

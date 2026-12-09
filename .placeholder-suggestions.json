@@ -1,0 +1,19 @@
+{
+  "FensteranmeldungDialog.tsx": {
+    "tag": "z. B. 1. Dezember, 2. Dezember",
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "strasse": "z. B. Lindenweg",
+    "hausnummer": "z. B. 12a",
+    "plz": "z. B. 12345",
+    "ort": "z. B. Musterstadt",
+    "erwartung": "Was erleben die Besucher?"
+  },
+  "AbstimmungSchoenstesFensterDialog.tsx": {
+    "fenster": "Welches Fenster gefällt dir?",
+    "abstimmer_vorname": "z. B. Anna",
+    "abstimmer_nachname": "z. B. Müller",
+    "abstimmer_email": "z. B. anna@beispiel.de"
+  }
+}
