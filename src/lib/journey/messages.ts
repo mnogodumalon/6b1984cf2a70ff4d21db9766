@@ -31,6 +31,8 @@ export type MessageFieldKey<E extends EntityKey> = E extends keyof MessageFields
 
 export const REQUIRED_MESSAGES: { [E in EntityKey]?: Partial<Record<MessageFieldKey<E>, string>> } = {
   // <custom:messages>
+  fensteranmeldung: { tag: "Bitte einen freien Tag wählen.", vorname: "Bitte den Vornamen eingeben.", nachname: "Bitte den Nachnamen eingeben.", telefon: "Bitte eine Telefonnummer eingeben.", email: "Bitte eine E-Mail-Adresse eingeben.", strasse: "Bitte die Straße eingeben.", hausnummer: "Bitte die Hausnummer eingeben.", plz: "Bitte die Postleitzahl eingeben.", ort: "Bitte den Ort eingeben.", erwartung: "Bitte kurz beschreiben, was die Besucher erwartet." },
+  abstimmung_schoenstes_fenster: { fenster: "Bitte ein Fenster auswählen.", abstimmer_vorname: "Bitte den Vornamen eingeben.", abstimmer_nachname: "Bitte den Nachnamen eingeben.", abstimmer_email: "Bitte eine E-Mail-Adresse eingeben." },
   // </custom:messages>
 };
 

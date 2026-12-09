@@ -23,6 +23,9 @@ const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
+const IntentAnmeldungPruefenPage = lazy(() => import('@/pages/intents/AnmeldungPruefenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentAnmeldungErfassenPage = lazy(() => import('@/pages/intents/AnmeldungErfassenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +121,8 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/anmeldung-pruefen" element={<Suspense fallback={<DashboardSkeleton />}><IntentAnmeldungPruefenPage /></Suspense>} />
+                <Route path="intents/anmeldung-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentAnmeldungErfassenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}

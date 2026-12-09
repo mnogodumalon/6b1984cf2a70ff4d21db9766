@@ -8,6 +8,8 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const CUSTOM_BLOCKS: Record<string, LazyExoticComponent<ComponentType<any>>> = {
   // <custom:blocks>
+  'fenster-anmelden/tageskalender': lazy(() => import('./FensterAnmeldenTageskalender')),
+  'adventskalender/kalender_und_karte': lazy(() => import('./AdventskalenderKalenderUndKarte')),
   // </custom:blocks>
 };
 

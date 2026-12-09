@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "fenster-anmelden",
+      "component": "FensterAnmeldenView",
+      "title": "Fenster für den Adventskalender anmelden",
+      "endpoints": [
+        {
+          "entity": "fensteranmeldung",
+          "op": "list",
+          "fields": [
+            "tag",
+            "status"
+          ],
+          "scope": "r.v_status != 'abgelehnt'",
+          "scope_description": "Freigabestatus ist nicht „Abgelehnt“"
+        },
+        {
+          "entity": "fensteranmeldung",
+          "op": "create",
+          "fields": [
+            "tag",
+            "vorname",
+            "nachname",
+            "telefon",
+            "email",
+            "strasse",
+            "hausnummer",
+            "plz",
+            "ort",
+            "standort",
+            "punsch",
+            "barrierefrei",
+            "erwartung"
+          ],
+          "preset_fields": {
+            "status": "offen"
+          },
+          "typed": [
+            "tag",
+            "vorname",
+            "telefon",
+            "email",
+            "strasse",
+            "hausnummer",
+            "plz",
+            "ort",
+            "standort",
+            "punsch",
+            "barrierefrei",
+            "erwartung"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adventskalender",
+      "component": "AdventskalenderView",
+      "title": "Der lebendige Adventskalender",
+      "endpoints": [
+        {
+          "entity": "fensteranmeldung",
+          "op": "list",
+          "fields": [
+            "tag",
+            "strasse",
+            "hausnummer",
+            "plz",
+            "ort",
+            "standort",
+            "punsch",
+            "barrierefrei",
+            "erwartung",
+            "status"
+          ],
+          "scope": "r.v_status == 'freigegeben'",
+          "scope_description": "Freigabestatus ist „Freigegeben“"
+        },
+        {
+          "entity": "abstimmung_schoenstes_fenster",
+          "op": "create",
+          "fields": [
+            "fenster",
+            "abstimmer_vorname",
+            "abstimmer_nachname",
+            "abstimmer_email"
+          ],
+          "typed": [
+            "abstimmer_vorname",
+            "abstimmer_nachname"
+          ]
+        }
+      ]
+    }
+  ]
+}
